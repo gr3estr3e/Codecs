@@ -10,9 +10,9 @@ int main() {
         string a;
         cin >> a;
         if (counters.find(a) != counters.end()) {
-            a+=to_string(counters[a]);
-            cout << a << "\n";
+            cout << a << counters[a] << "\n";
             counters[a]++;
+
         } else {
             counters[a] = 1;
             cout << "OK" << "\n";
