@@ -6,11 +6,9 @@ int main() {
     cin >> n;
     for (int i = 0; i < n; i++) {
         a = 0;
-        for (int j = 0; j < 3; j++) {
-            int x, y, z;
-            cin >> x >> y >> z;
-            a += (x+y+z);
-        }
+        int x, y, z;
+        cin >> x >> y >> z;
+        a += (x+y+z);
         if (a > 1) coun++;
     }
     cout << coun << "\n";
