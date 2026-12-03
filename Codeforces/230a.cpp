@@ -3,11 +3,19 @@ using namespace std;
 
 int main() {
     int n, s; cin >> s >> n;
-    bool passed = true;
-    for (int i = 0, x, y; i < n; i++) {
-        cin >> x >> y;
-        if (s > x) s+=y, passed = true;
-        else passed = false;
+    vector<pair<int, int>> dragons(n);
+    // bool passed = true;
+    for (int i = 0; i < n; i++) {
+        cin >> dragons[i].first >> dragons[i].second;
     }
-    cout << (passed ? "YES" : "NO") << "\n";
+    sort(dragons.begin(), dragons.end());
+
+    for (int i = 0; i < n; i++) {
+        if (s > dragons[i].first) s+=dragons[i].second;
+        else {
+            cout << "NO\n";
+            return 0;
+        }
+    }
+    cout << "YES\n";
 }
