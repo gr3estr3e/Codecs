@@ -2,7 +2,7 @@ n = int(input())
 for i in range(n):
     word = input()
     ans = ''
-    if len(word): print(word)
+    if len(word) <= 10: print(word)
     else:
         ans += word[0]
         ans += str(len(word-2))
