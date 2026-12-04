@@ -10,5 +10,5 @@ signed main() {
         sum_pregiven += a;
     }
     sum = (n*(n+1))/2;
-    cout << sum - sum_pregiven;
+    cout << sum - sum_pregiven << "\n";
 }

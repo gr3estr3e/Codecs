@@ -20,5 +20,5 @@ int main() {
         }
         maxl = max(maxl, r-l);
     }
-    cout << maxl << "\n";
+    cout << maxl << endl;
 }

@@ -2,11 +2,10 @@
 using namespace std;
 #define int long long
 signed main() {
-    int n, zeroes = 0;
+    int n, ans = 0;
     cin >> n;
-    while (n >= 5) {
-        n /= 5;
-        zeroes += n;
+    for (int i = 5; i <= n; i*=5) {
+        ans += n/i;
     }
-    cout << zeroes;
+    cout << ans << "\n";
 }
