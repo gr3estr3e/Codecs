@@ -4,7 +4,8 @@ using namespace std;
 bool count_diff(int n) {
     int evens = 0, odds = 0;
     while (n != 0) {
-        if ((n%10) % 2 == 0) evens++;
+        int curr = n%10;
+        if (curr % 2 == 0) evens++;
         else odds++;
         n /= 10;
     }
@@ -27,7 +28,7 @@ int main() {
         }
     }
     for (int i : a) {
-        if (marks[i] && count_diff(i)) ans++;
+        if (count_diff(i)&&marks[i]) ans++;
     }
     cout << ans << "\n";
 }
