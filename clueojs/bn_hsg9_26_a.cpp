@@ -20,8 +20,6 @@ signed main() {
     int a, b, c, ans, sa, sb, sc;
     cin >> a >> b >> c;
     sa = sum_divs(a), sb = sum_divs(b), sc = sum_divs(c);
-    if (sa < sb) ans = sb;
-    else if (sb < sc) ans = sc;
-    else ans = sa;
+    ans = max({sa, sb, sc});
     cout << ans << "\n";
 }

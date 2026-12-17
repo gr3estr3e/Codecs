@@ -1,5 +1,8 @@
 #include <bits/stdc++.h>
+#define int long long
 using namespace std;
+
+const int maxa = 1e6+1;
 
 bool count_diff(int n) {
     int evens = 0, odds = 0;
@@ -12,17 +15,17 @@ bool count_diff(int n) {
     return evens != odds ? true : false;
 }
 
-int main() {
+signed main() {
     int n, ans = 0;
     cin >> n;
     vector<int> a(n);
-    vector<bool> marks((int)1e6+1, true);
+    vector<bool> marks(maxa, true);
     marks[0] = marks[1] = false;
     for (int i = 0; i < n; i++) cin >> a[i];
-    for (int i = 2; i <= n; i++) {
+    for (int i = 2; i <= maxa; i++) {
         if (marks[i]) {
             // primes.push_back(i);
-            for (int j = i*i; j <= n; j+=i) {
+            for (int j = i*i; j <= maxa; j+=i) {
                 marks[j] = false;
             }
         }
