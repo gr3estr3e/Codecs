@@ -3,6 +3,8 @@
 using namespace std;
 
 signed main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL), cout.tie(NULL);
     int n, m, k;
     cin >> n >> m >> k;
     vector<int> a(n+1), diff(n+2, 0), counts(m+2, 0);
