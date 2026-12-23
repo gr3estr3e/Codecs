@@ -13,6 +13,9 @@ from bisect import *
 # import turtle
 # import tkinter
 
+# CONSTANTS
+INF = 1e18
+MAXN = 1e9
 
 # Algorithms self-built: these things are SO fucking cool man
 # Check if n is prime (schoolbook algorithm)
@@ -86,12 +89,19 @@ def sieve(n):
                 primes_mark[j] = False
     return primes_mark[n]
 
-def sieve_divisors(n): # This return the DIVISORS list instead
+def sieve_divisors(n): # This return the count of divisors of the number N
     divisors = [0] * (n+1)
     for i in range(1, n+1):
-        for i in range(1, n+1, i):
+        for j in range(i, n+1, i):
             divisors[j] += 1
-    return divisors
+    return divisors[n]
+
+def sum_divisors(n): # This can only return as much as the sum of divisors of one N
+    sum_divs = [0] *(n+1)
+    for i in range(1, n+1):
+        for j in range(i, n+1, i):
+            sum_divs[j] += i
+    return sum_divs[n]
 
 # a, b = list(map(int, input().split()))
 # for i in (a, b):
@@ -107,6 +117,14 @@ def square_root(s): # Returns -1 if n is negative
         guess = 1/2 * (guess + abs(s)/guess) # Applying formula: xn+1 = 1/2 (xn - S/xn)
     return guess
 # print(square_root(int(input())))
+
+# Kadane's algorithm for maximum subarry sums;
+def max_subarray_sum(a):
+    best = float('-inf'), curr = 0
+    for x in a:
+        curr = max(x, curr+x)
+        best = max(best, curr)
+    return best
 
 # def insertion_sort(a):
 #     n = len(a)

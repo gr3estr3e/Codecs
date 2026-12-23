@@ -219,9 +219,20 @@ int factorial(int n, vector<int>& cache) {
 	if (cache[n] != -1) {
 		return cache[n];
 	}
-	cache[n] = n*factorial(n-1);
+	cache[n] = n*factorial(n-1, cache);
 	return cache[n];
 }
+
+// Kadane's algorithm structure:
+int max_subarray_sum(vector<int>& a) {
+    int best = INT_MIN, curr = 0;
+    for (int i : a) {
+        curr = max(i, curr+i);
+        best = max(best, curr);
+    }
+    return best;
+}
+
 
 // // Bubble Sort.
 // vector bubble_sort(vector<int>& a) {
