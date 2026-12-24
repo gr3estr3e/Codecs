@@ -81,7 +81,7 @@ int linear_search(int ind, vector<int>& a, int k) { // vector passed with & - pa
 	return linear_search(ind+1, a, k);
 }
 
-vector<int> bubble_sort(vector<int>& a) {
+void bubble_sort(vector<int>& a) {
 	int n = a.size();
 	bool swapped = true;
 	while (swapped != false) {
@@ -93,7 +93,6 @@ vector<int> bubble_sort(vector<int>& a) {
 			}
 		}
 	}
-	return a;
 }
 
 // Euclidean Algorithm for finding GCD (Greatest Common Divisor):
@@ -446,16 +445,16 @@ int music_box(vector<int> &ids) {
 }
 
 signed main() {
-    ios_base::sync_with_stdio(0);
-    cin.tie(0);
-	
-	int n;
-	cin >> n;
-	vector<int> a(n);
-	for (int i = 0; i < n; i++) {
-		cin >> a[i];
-	}	
-	cout << music_box(a) << "\n";
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL), cout.tie(NULL);
+
+	// int n;
+	// cin >> n;
+	// vector<int> a(n);
+	// for (int i = 0; i < n; i++) {
+	// 	cin >> a[i];
+	// }	
+	// cout << music_box(a) << "\n";
 	// sort(a.begin(), a.end());
 	// cout << distinct_nums(a) << "\n";
 	// weird_conjecture(n);

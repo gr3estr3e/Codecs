@@ -14,8 +14,9 @@ from bisect import *
 # import tkinter
 
 # CONSTANTS
-INF = 1e18
-MAXN = 1e9
+INF = int(1e18)
+MAXN = int(1e9)
+MOD = int(1e9+7)
 
 # Algorithms self-built: these things are SO fucking cool man
 # Check if n is prime (schoolbook algorithm)
@@ -278,29 +279,30 @@ def nprogram():
             break
 
 def onsitting():
-    s=input("String: ")
-    a=''
-    for num in s:
-        # print(num)
-        if num.isdigit() == True:
-            a += num
-    print(a)
-    within=''
-    for bs in a:
-        if bs.isdigit() == True:
-            within += bs
-            for g in within:
-                if within[-1] in ['0', '5']:
-                    print(within)
-                    break
-        else:
-            print("KHONG MAN")
-    t=0
-    temp=re.findall(r'\d+', s)
-    for finale in temp:
-        t += int(finale)
-    # print(temp)
-    print(t)
+    pass
+    # s=input("String: ")
+    # a=''
+    # for num in s:
+    #     # print(num)
+    #     if num.isdigit() == True:
+    #         a += num
+    # print(a)
+    # within=''
+    # for bs in a:
+    #     if bs.isdigit() == True:
+    #         within += bs
+    #         for g in within:
+    #             if within[-1] in ['0', '5']:
+    #                 print(within)
+    #                 break
+    #     else:
+    #         print("KHONG MAN")
+    # t=0
+    # # temp=re.findall(r'\d+', s)
+    # for finale in temp:
+    #     t += int(finale)
+    # # print(temp)
+    # print(t)
 
 def robberyplanbl():  
     n=int(input("cockerman: "))
@@ -315,73 +317,66 @@ def robberyplanbl():
 
 
 def combina(n, k, m):
-    lsited = []
-    res2 = []
-    for i in range(1, n+1):
-        lsited.append(i)
-    comresults = list(itertools.combinations(lsited, k))
-    for nigge in comresults:
-        if sum(nigge) % 3 == 0:
-            res2.append(nigge)
-            # print(sum(nigge))
-            # print(nigge)
-    # print(res2)
-    print(len(res2))
-
+    pass
+    # lsited = []
+    # res2 = []
+    # for i in range(1, n+1):
+    #     lsited.append(i)
+    # comresults = list(itertools.combinations(lsited, k))
+    # for nigge in comresults:
+    #     if sum(nigge) % 3 == 0:
+    #         res2.append(nigge)
+    #         # print(sum(nigge))
+    #         # print(nigge)
+    # # print(res2)
+    # print(len(res2))
    
 # combina(a, b, c)
 
 def combina2(n, k, S):
-    alists = []
-    for i in range(1, n+1):
-        inpot = int(input('Number: '))
-        alists.append(inpot)
-    print(alists)
-    listed = list(itertools.combinations(alists, k))
-    listed2 = []
-    for o in listed:
-        if sum(o) <= 10:
-            listed2.append(o)
-            print(o)
-    print(listed)
-    print(listed2)
+    pass
+    # alists = []
+    # for i in range(1, n+1):
+    #     inpot = int(input('Number: '))
+    #     alists.append(inpot)
+    # print(alists)
+    # listed = list(itertools.combinations(alists, k))
+    # listed2 = []
+    # for o in listed:
+    #     if sum(o) <= 10:
+    #         listed2.append(o)
+    #         print(o)
+    # print(listed)
+    # print(listed2)
 
 # combina2(a, b, c)
 
 def permu(n):
-    res1 = list(itertools.permutations(range(1, n+1)))
-    res2 = []
-    def check_for_firsttwo(tup):
-        tup2 = list(tup)
-        statemented = []
-        for i in range(0, len(tup2)-1):
-            for nobbles in range(0, len(tup2)):
-                if tup[i+1] - tup[i] != 1:
-                    statemented.append(True)
-                else:
-                    statemented.append(False)
-            print(statemented)
-            if all(gelement == True for gelement in statemented) == True:
-                res2.append(tup)
-            statemented.clear()
-    def check_list_for_trues(listed):
-        return all(listed)
-    for i in res1:
-        check_for_firsttwo(i)
-    print(res2)
+    # res1 = list(itertools.permutations(range(1, n+1)))
+    # res2 = []
+    # def check_for_firsttwo(tup):
+    #     tup2 = list(tup)
+    #     statemented = []
+    #     for i in range(0, len(tup2)-1):
+    #         for nobbles in range(0, len(tup2)):
+    #             if tup[i+1] - tup[i] != 1:
+    #                 statemented.append(True)
+    #             else:
+    #                 statemented.append(False)
+    #         print(statemented)
+    #         if all(gelement == True for gelement in statemented) == True:
+    #             res2.append(tup)
+    #         statemented.clear()
+    # def check_list_for_trues(listed):
+    #     return all(listed)
+    # for i in res1:
+    #     check_for_firsttwo(i)
+    # print(res2)
 
 # a = int(input("n number: "))
 # b = int(input("m(ax) number: "))
 # c = int(input("k number: "))
 # permu(a)
-
-def listed2():
-    a = [1, 3, 2, 5, 6]
-    max = None
-    for i in range(0, len(a)):
-        if a[i] < a[i+1]:
-            max = i
-    print(max)
 
 def listeddeeznutz():
     n = int(input("How many elements: "))
@@ -407,49 +402,35 @@ def listeddeeznutz():
                 a1 = listed[i]
                 a2 = listed[i+1]
         return min1, a1, a2
-    print(check_diff(nlist, n2))
+    return check_diff(nlist, n2)
     
 def minimumwage():
-    listed = []
-    for i in range(1, int(input("max: "))+1):
-        listed.append(int(input(f"Number {i}: ")))
-    print(listed)
-    min3 = itertools.combinations(listed, r=3)
-    minimumvalue = 10 ** 5
-    value = 0
-    for i in list(min3):
-        for g in i:
-            value += g
-        print(value)
-        if value < minimumvalue:
-            minimumvalue = value
-    print("minimum value: " + str(minimumvalue))
-
-def arraya():
-    listed = []
-    for i in range(1, int(input("max: "))+1):
-        listed.append(int(input(f"Number {i}: ")))
-    print(listed)
-    min3 = itertools.combinations(listed, r=3)
-    maxvalue = 0
-    value = 0
-    for i in list(min3):
-        for g in i:
-            value += g
-        print(value)
-        if value > maxvalue and value % 5 == 0:
-            maxvalue = value
-    print("max value: " + str(maxvalue))
+    pass
+    # listed = []
+    # for i in range(1, int(input("max: "))+1):
+    #     listed.append(int(input(f"Number {i}: ")))
+    # print(listed)
+    # min3 = itertools.combinations(listed, r=3)
+    # minimumvalue = 10 ** 5
+    # value = 0
+    # for i in list(min3):
+    #     for g in i:
+    #         value += g
+    #     print(value)
+    #     if value < minimumvalue:
+    #         minimumvalue = value
+    # print("minimum value: " + str(minimumvalue))
 
 def wbackpack():
-    w = int(input("max weight: "))
-    itemsbackpack = []
-    for g in range(1, int(input("Max items: "))+1):
-        itemsbackpack.append(((int(input("Value: ")), int(input("Weight: ")))))
-    print(itemsbackpack)
-    maxvalue = 0
-    itemsallowed = []
-    combinationsofitems = itertools.combinations(itemsbackpack, r=2)
+    pass
+    # w = int(input("max weight: "))
+    # itemsbackpack = []
+    # for g in range(1, int(input("Max items: "))+1):
+    #     itemsbackpack.append(((int(input("Value: ")), int(input("Weight: ")))))
+    # print(itemsbackpack)
+    # maxvalue = 0
+    # itemsallowed = []
+    # combinationsofitems = itertools.combinations(itemsbackpack, r=2)
 
 def LIS(a):
     n = len(a)
@@ -516,31 +497,32 @@ def perfect_number(n):
 # print(perfect_number(int(input("Number: "))))
 
 def largest_and_smallest_numbers(n):
-    the_nmb_dissolved_max = []
-    the_nmb_dissolved_for_min = []
-    if len(n) > 10:
-        return str(n) + "Length exceeded."
-    elif int(n) == 0:
-        return n + "the number is 0."
-    else:
-        for i in n:
-            the_nmb_dissolved_max.append(int(i))
-            the_nmb_dissolved_for_min.append(int(i))
-        # print(the_nmb_dissolved)
-        max_value = 5
-        # min_value = 0
-        result_num_max=[]
-        result_num_min=[]
-        for digits in range(len(the_nmb_dissolved_max)):
-            max_value=max(the_nmb_dissolved_max)
-            result_num_max.append(max_value)
-            the_nmb_dissolved_max.remove(max_value)
-            print(result_num_max, the_nmb_dissolved_max)
-        # if the_nmb_dissolved_for_min[-1] == 0:
-        #     the_nmb_dissolved_for_min.remove(the_nmb_dissolved_for_min[-1])
-        # for digits2 in range(len(the_nmb_dissolved_for_min)):
-        #     result_num_min.append(result_num_max[-1])
-        #     print(result_num_min)
+    pass
+    # the_nmb_dissolved_max = []
+    # the_nmb_dissolved_for_min = []
+    # if len(n) > 10:
+    #     return str(n) + "Length exceeded."
+    # elif int(n) == 0:
+    #     return n + "the number is 0."
+    # else:
+    #     for i in n:
+    #         the_nmb_dissolved_max.append(int(i))
+    #         the_nmb_dissolved_for_min.append(int(i))
+    #     # print(the_nmb_dissolved)
+    #     max_value = 5
+    #     # min_value = 0
+    #     result_num_max=[]
+    #     result_num_min=[]
+    #     for digits in range(len(the_nmb_dissolved_max)):
+    #         max_value=max(the_nmb_dissolved_max)
+    #         result_num_max.append(max_value)
+    #         the_nmb_dissolved_max.remove(max_value)
+    #         print(result_num_max, the_nmb_dissolved_max)
+    #     # if the_nmb_dissolved_for_min[-1] == 0:
+    #     #     the_nmb_dissolved_for_min.remove(the_nmb_dissolved_for_min[-1])
+    #     # for digits2 in range(len(the_nmb_dissolved_for_min)):
+    #     #     result_num_min.append(result_num_max[-1])
+    #     #     print(result_num_min)
 
 def sieve_with_length(n):
     is_prime = [True] * (n+1)
@@ -588,7 +570,7 @@ def fib(n):
         return n
     return fib(n-1) + fib(n-2)
 
-# Fibonacci with Memoization DP:
+# Fibonacci with Memoization optimization:
 def fib_memo(n, cache):
     if n <= 1:
         cache[n] = n
@@ -2747,10 +2729,6 @@ def binary_exp_mod(a, n, m): # use with m primes only!
 #         l2 += 1
 # print(count)
 
-# sys.setrecursionlimit(400000)
-
-# mod = 1000000007
-
 # def binary_exp_mod(a, n): # use with m primes only!
 #     if n == 0: # Degenerate case:
 #         return 1
@@ -2814,6 +2792,32 @@ def music_box(ids):
             i_max = i
     return j_max - i_max + 1
 
+# Segment Tree templates in plain: Point Update Range Sum template
+# Implicit data structures, "segtree" here is an array/list
+def build(id, l, r, segtree, a):
+    if l == r:
+        segtree[id] = a[l]
+        return
+    m = (l+r)//2
+    build(2*id, l, m)
+    build(2*id+1, m+1, r)
+    segtree[id] = segtree[2*id] + segtree[2*id+1]
+
+def update(id, l, r, x, k, segtree):
+    if l > x | r < x: return
+    if l == x & r == x:
+        segtree[id] = k
+        return
+    m = (l+r)//2
+    update(2*id, l, m, x, k, segtree)
+    update(2*id+1, m+1, r, segtree)
+    segtree[id] = segtree[2*id] + segtree[2*id+1]
+
+def query(id, l, r, a, b, segtree):
+    if (l > a | r < b): return
+    if (l >= a & r <= b): return segtree[id]
+    m = (l+r)//2
+    return query(2*id, l, m, a, b) + query(2*id+1, m+1, r, a, b)
 
 # a = list(map(int, input().split()))
 # n = len(a)
