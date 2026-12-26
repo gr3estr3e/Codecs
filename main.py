@@ -352,6 +352,7 @@ def combina2(n, k, S):
 # combina2(a, b, c)
 
 def permu(n):
+    pass
     # res1 = list(itertools.permutations(range(1, n+1)))
     # res2 = []
     # def check_for_firsttwo(tup):

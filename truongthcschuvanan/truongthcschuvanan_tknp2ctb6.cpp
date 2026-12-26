@@ -15,8 +15,8 @@ signed main() {
         int128 curr = pref[r] - pref[l-1];
         if (curr >= s) {
             ans = max(ans, r-l+1);
-            while (l <= r && curr > s) l++, curr = pref[r] - pref[l-1];
+            while (curr >= s) l++, curr = pref[r] - pref[l-1];
         }
     }
-    cout << (ans == n+1 ? ans : -1) << "\n";
+    cout << (ans > 0 ? ans : -1) << "\n";
 }
