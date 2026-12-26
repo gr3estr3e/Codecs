@@ -444,6 +444,21 @@ int music_box(vector<int> &ids) {
 	return j_max-i_max+1;
 }
 
+int lcis(vector<int>& a, vector<int>& b) {
+    int n = a.size(), m = b.size();
+    vector<int> dp(n+1, 0);
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (a[i] == b[j]) {
+                dp[j] = max(dp[j], dp[i-1]+1);
+            } else if (a[i] > b[j]) {
+                dp[i-1] = max(dp[i-1], dp[j]);
+            }
+        }
+    }
+    return *max_element(dp.begin()+1, dp.end());
+}
+
 signed main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL), cout.tie(NULL);
